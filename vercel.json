@@ -1,25 +1,17 @@
 {
   "name": "dejan-coaching-hub",
   "version": 2,
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/"
-    }
-  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/datenschutz",
-      "destination": "/de/datenschutz",
-      "permanent": true
-    },
-    {
-      "source": "/de/gulf",
-      "destination": "/gulf",
-      "permanent": true
-    }
+    { "source": "/datenschutz", "destination": "/de/datenschutz", "permanent": true },
+    { "source": "/de/gulf", "destination": "/gulf", "permanent": true },
+    { "source": "/de/privacy", "destination": "/de/datenschutz", "permanent": true },
+    { "source": "/booking", "destination": "/work-with-me", "permanent": true },
+    { "source": "/achievements", "destination": "/about", "permanent": true },
+    { "source": "/frameworks", "destination": "/#path", "permanent": true }
   ]
 }

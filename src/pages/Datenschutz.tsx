@@ -3,7 +3,11 @@ import LegalLayout, { LegalAddress } from "@/components/LegalLayout";
 import { CONTACT_EMAIL } from "@/lib/legal";
 
 const Datenschutz = () => (
-  <LegalLayout title="Datenschutz" lang="de">
+  <LegalLayout
+    title="Datenschutz"
+    description="Datenschutzerklärung von Dejan Krstic: Hosting bei Vercel, Kontakt per E-Mail und Terminbuchung über Setmore. Keine Cookies, keine Webanalyse."
+    lang="de"
+  >
     <section>
       <h2>1. Verantwortlicher</h2>
       <p>Verantwortlicher im Sinne der DSGVO für die Datenverarbeitung auf dieser Website ist:</p>
@@ -54,7 +58,7 @@ const Datenschutz = () => (
         Framework zertifiziert; die Übermittlung erfolgt auf Grundlage des
         Angemessenheitsbeschlusses der Europäischen Kommission (Art. 45 DSGVO). Mit Vercel
         besteht ein Vertrag über die Auftragsverarbeitung gemäß Art. 28 DSGVO. Weitere Informationen:{" "}
-        <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+        <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
           Datenschutzerklärung von Vercel
         </a>
         .

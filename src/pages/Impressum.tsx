@@ -6,7 +6,15 @@ import { useLang } from "@/lib/i18n";
 const Impressum = () => {
   const en = useLang() === "en";
   return (
-  <LegalLayout title="Impressum" lang="de">
+  <LegalLayout
+    title="Impressum"
+    description={
+      en
+        ? "Impressum (legal notice under German law) for Dejan Krstic, AI product leadership coach: address, contact and VAT ID."
+        : "Impressum von Dejan Krstic, AI product leadership coach: Angaben gemäß § 5 DDG mit Anschrift, Kontakt und Umsatzsteuer-ID."
+    }
+    lang="de"
+  >
     {en && (
       <p lang="en" className="text-ink/80">
         Legal notice under German law. The details below are in German.

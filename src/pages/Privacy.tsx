@@ -5,7 +5,11 @@ import { CONTACT_EMAIL } from "@/lib/legal";
 // English translation of the German Datenschutz page (src/pages/Datenschutz.tsx), section by
 // section. DRAFT for Dejan's legal check. Keep both pages in step when one changes.
 const Privacy = () => (
-  <LegalLayout title="Privacy notice" lang="en">
+  <LegalLayout
+    title="Privacy notice"
+    description="Privacy notice for Dejan Krstic's website: hosting by Vercel, contact by email and booking through Setmore. No cookies, no analytics."
+    lang="en"
+  >
     <section>
       <h2>1. Controller</h2>
       <p>The controller responsible for data processing on this website is:</p>
@@ -55,7 +59,7 @@ const Privacy = () => (
         Framework; transfers are based on the European Commission's adequacy decision (Art. 45
         GDPR). A data processing agreement under Art. 28 GDPR is in place with Vercel. More
         information:{" "}
-        <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+        <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
           Vercel's privacy policy
         </a>
         .

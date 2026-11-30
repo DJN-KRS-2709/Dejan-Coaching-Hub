@@ -8,7 +8,13 @@ import { useLocalize, useT } from "@/lib/i18n";
 const NotFound = () => {
   const t = useT();
   const lp = useLocalize();
-  usePageTitle(t("Page not found", "Seite nicht gefunden"));
+  usePageTitle(
+    t("Page not found", "Seite nicht gefunden"),
+    t(
+      "This page does not exist. Start from the home page of Dejan Krstic, AI product leadership coach.",
+      "Diese Seite gibt es nicht. Starten Sie auf der Startseite von Dejan Krstic, AI product leadership coach.",
+    ),
+  );
   return (
     <PageShell>
       <PageHero

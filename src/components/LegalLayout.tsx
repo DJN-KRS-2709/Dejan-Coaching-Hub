@@ -6,13 +6,15 @@ import { usePageTitle } from "@/hooks/use-page-title";
 
 interface LegalLayoutProps {
   title: string;
+  // Meta description for this page (search results and link previews).
+  description: string;
   // Language of the legal text itself. The Impressum is German on both language versions.
   lang?: "de" | "en";
   children: ReactNode;
 }
 
-const LegalLayout = ({ title, lang = "de", children }: LegalLayoutProps) => {
-  usePageTitle(title);
+const LegalLayout = ({ title, description, lang = "de", children }: LegalLayoutProps) => {
+  usePageTitle(title, description);
   return (
   <div className="flex min-h-screen flex-col bg-canvas text-ink">
     <Navbar />

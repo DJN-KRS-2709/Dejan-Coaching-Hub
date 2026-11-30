@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import type { ReactNode } from "react";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Course from "./pages/Course";
@@ -15,54 +16,57 @@ import Privacy from "./pages/Privacy";
 import Gulf from "./pages/Gulf";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
-import Canonical from "./components/Canonical";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+// Providers and routes, shared by the browser (BrowserRouter) and the build-time prerender
+// (StaticRouter, src/entry-server.tsx). Routes are case sensitive: /COURSE is a 404.
+export const AppShell = ({ router: Router }: { router: (p: { children: ReactNode }) => JSX.Element }) => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <Router>
           <ScrollToTop />
-          <Canonical />
           <Routes>
             {/* English (default) */}
-            <Route path="/" element={<Index />} />
-            <Route path="/self-check" element={<SelfCheckPage />} />
-            <Route path="/course" element={<Course />} />
-            <Route path="/work-with-me" element={<WorkWithMe />} />
-            <Route path="/speaking" element={<Speaking />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/gulf" element={<Gulf />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/impressum" element={<Impressum />} />
+            <Route caseSensitive path="/" element={<Index />} />
+            <Route caseSensitive path="/self-check" element={<SelfCheckPage />} />
+            <Route caseSensitive path="/course" element={<Course />} />
+            <Route caseSensitive path="/work-with-me" element={<WorkWithMe />} />
+            <Route caseSensitive path="/speaking" element={<Speaking />} />
+            <Route caseSensitive path="/about" element={<About />} />
+            <Route caseSensitive path="/gulf" element={<Gulf />} />
+            <Route caseSensitive path="/privacy" element={<Privacy />} />
+            <Route caseSensitive path="/impressum" element={<Impressum />} />
             {/* German, under /de. The Gulf page is English only. */}
-            <Route path="/de" element={<Index />} />
-            <Route path="/de/self-check" element={<SelfCheckPage />} />
-            <Route path="/de/course" element={<Course />} />
-            <Route path="/de/work-with-me" element={<WorkWithMe />} />
-            <Route path="/de/speaking" element={<Speaking />} />
-            <Route path="/de/about" element={<About />} />
-            <Route path="/de/datenschutz" element={<Datenschutz />} />
-            <Route path="/de/impressum" element={<Impressum />} />
-            <Route path="/de/gulf" element={<Navigate to="/gulf" replace />} />
-            <Route path="/de/privacy" element={<Navigate to="/de/datenschutz" replace />} />
-            <Route path="/de/*" element={<NotFound />} />
+            <Route caseSensitive path="/de" element={<Index />} />
+            <Route caseSensitive path="/de/self-check" element={<SelfCheckPage />} />
+            <Route caseSensitive path="/de/course" element={<Course />} />
+            <Route caseSensitive path="/de/work-with-me" element={<WorkWithMe />} />
+            <Route caseSensitive path="/de/speaking" element={<Speaking />} />
+            <Route caseSensitive path="/de/about" element={<About />} />
+            <Route caseSensitive path="/de/datenschutz" element={<Datenschutz />} />
+            <Route caseSensitive path="/de/impressum" element={<Impressum />} />
+            <Route caseSensitive path="/de/gulf" element={<Navigate to="/gulf" replace />} />
+            <Route caseSensitive path="/de/privacy" element={<Navigate to="/de/datenschutz" replace />} />
+            <Route caseSensitive path="/de/*" element={<NotFound />} />
             {/* Old addresses that may still be shared or indexed. */}
-            <Route path="/datenschutz" element={<Navigate to="/de/datenschutz" replace />} />
-            <Route path="/booking" element={<Navigate to="/work-with-me" replace />} />
-            <Route path="/achievements" element={<Navigate to="/about" replace />} />
-            <Route path="/frameworks" element={<Navigate to="/#path" replace />} />
-            <Route path="*" element={<NotFound />} />
+            <Route caseSensitive path="/datenschutz" element={<Navigate to="/de/datenschutz" replace />} />
+            <Route caseSensitive path="/booking" element={<Navigate to="/work-with-me" replace />} />
+            <Route caseSensitive path="/achievements" element={<Navigate to="/about" replace />} />
+            <Route caseSensitive path="/frameworks" element={<Navigate to="/#path" replace />} />
+            <Route caseSensitive path="*" element={<NotFound />} />
           </Routes>
-        </BrowserRouter>
+        </Router>
       </TooltipProvider>
     </QueryClientProvider>
   </ErrorBoundary>
 );
+
+const Browser = ({ children }: { children: ReactNode }) => <BrowserRouter>{children}</BrowserRouter>;
+const App = () => <AppShell router={Browser} />;
 
 export default App;
