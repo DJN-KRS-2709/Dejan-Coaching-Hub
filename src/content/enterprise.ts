@@ -20,37 +20,28 @@ export const STEP1 = {
   ],
 };
 
-export const BUILDER_COHORT_LINE =
-  "Builder cohorts (standalone or in program): €1,900 per person, minimum 10 (€19,000), maximum 25 (€47,500).";
+export const STEP2 = {
+  id: "program",
+  step: "Step 2",
+  title: "AI-native transformation program",
+  price: "From €60,000",
+  timeline: "3 to 4+ months",
+  intro:
+    "One modular program after the diagnostic. Builder cohorts on real work, plus executive alignment, CPO advisory, and governance. Scope grows with how many cohorts you run, not a menu of product tiers.",
+  buildingBlocks: [
+    "Modular builder cohorts: €1,900 per person, minimum 10, maximum 25 per cohort",
+    "Executive alignment, kickoff, and exec reviews through the program",
+    "CPO advisory and product governance woven through delivery",
+    "Cross-BU governance and board reporting when you run two or more cohorts",
+  ],
+  scale:
+    "Most organizations start with one cohort; that full transformation lands at €60,000. Each added cohort scales investment in step with coverage and governance depth.",
+  travel: "Onsite delivery and travel billed separately.",
+  output: "Target output: production-ready AI workflows or evaluated pilots",
+};
 
 export const BESPOKE_WORKSHOPS_LINE =
   "Bespoke executive workshops: €7,000 half day, €10,000 full day, plus travel.";
-
-export const PROGRAM_TIERS = [
-  {
-    id: "program-core",
-    name: "Core",
-    price: "€60,000",
-    timeline: "3 to 4 months",
-    scope: "1 product org",
-    cohorts: "1 builder cohort (up to 25 people)",
-    rhythm: "Executive alignment, kickoff and month-end exec reviews",
-    advisory: "CPO advisory, 2 hrs/month",
-    output: "Target output: production-ready AI workflows or evaluated pilots",
-  },
-  {
-    id: "program-enterprise",
-    name: "Enterprise",
-    price: "€120,000 to €160,000+",
-    timeline: "5 to 6 months",
-    scope: "Up to 3 business units",
-    cohorts: "2 to 3 builder cohorts (up to 75 people)",
-    rhythm: "Cross-BU governance, monthly exec sessions, board reporting",
-    advisory: "Executive and CPO advisory, 4 hrs/month, plus async access",
-    output: "Target output: production-ready AI workflows or evaluated pilots",
-    featured: true,
-  },
-] as const;
 
 export const EXECUTIVE_ADVISORY = {
   id: "advisory",

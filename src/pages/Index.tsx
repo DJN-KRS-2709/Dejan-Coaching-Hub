@@ -7,11 +7,10 @@ import StagePath from "@/components/StagePath";
 import { Eyebrow, PageShell, Section, SectionHead, TEXT_LINK } from "@/components/site";
 import {
   BESPOKE_WORKSHOPS_LINE,
-  BUILDER_COHORT_LINE,
   EXECUTIVE_ADVISORY,
   PRICE_ANCHOR,
-  PROGRAM_TIERS,
   STEP1,
+  STEP2,
 } from "@/content/enterprise";
 import type { Mode } from "@/content/stages";
 import { usePageTitle } from "@/hooks/use-page-title";
@@ -114,32 +113,32 @@ const Index = () => {
       </Section>
 
       <Section id="program" className="scroll-mt-24">
-        <SectionHead
-          eyebrow="Step 2"
-          title="AI-native transformation program"
-          lead="After the diagnostic, we install the same builder workflow across your product org: cohorts on real work, exec rhythm, and CPO advisory while you move."
-        />
-        <div className="grid gap-4 lg:grid-cols-2">
-          {PROGRAM_TIERS.map((tier) => (
-            <article
-              key={tier.id}
-              className={cn(
-                "grid content-start gap-4 rounded-3xl border bg-white p-6 md:p-8",
-                tier.featured ? "border-ink" : "border-ink/10",
-              )}
-            >
-              <TierHeader name={tier.name} price={tier.price} timeline={tier.timeline} />
-              <dl className="grid gap-3 text-sm text-ink/75 md:text-base">
-                <Row label="Scope" value={tier.scope} />
-                <Row label="Cohorts" value={tier.cohorts} />
-                <Row label="Exec rhythm" value={tier.rhythm} />
-                <Row label="Advisory" value={tier.advisory} />
-              </dl>
-              <p className="border-t border-ink/10 pt-4 text-sm font-medium text-ink/80">{tier.output}</p>
-            </article>
-          ))}
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div className="max-w-xl">
+            <Eyebrow>{STEP2.step}</Eyebrow>
+            <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-ink md:text-[2.5rem]">
+              {STEP2.title}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink/70 md:text-lg">{STEP2.intro}</p>
+            <p className="mt-6 text-2xl font-extrabold tabular-nums tracking-tight text-ink md:text-3xl">
+              {STEP2.price}
+              <span className="ml-3 text-base font-medium tracking-normal text-ink/60">{STEP2.timeline}</span>
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink/75">{STEP2.scale}</p>
+            <p className="mt-3 text-sm text-ink/60">{STEP2.travel}</p>
+          </div>
+          <div className="grid content-start gap-4 border-t-2 border-ink pt-6 lg:border-t-0 lg:pt-0">
+            <Eyebrow>What you add</Eyebrow>
+            <ul className="grid gap-3">
+              {STEP2.buildingBlocks.map((item) => (
+                <li key={item} className="border-b border-ink/10 pb-3 text-base text-ink/75 last:border-0">
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="border-t border-ink/10 pt-4 text-sm font-medium text-ink/80">{STEP2.output}</p>
+          </div>
         </div>
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink/65">{BUILDER_COHORT_LINE}</p>
       </Section>
 
       <Section id="path">
@@ -208,26 +207,5 @@ const Index = () => {
     </PageShell>
   );
 };
-
-function TierHeader({ name, price, timeline }: { name: string; price: string; timeline: string }) {
-  return (
-    <div>
-      <h3 className="text-xl font-semibold tracking-tight text-ink md:text-2xl">{name}</h3>
-      <p className="mt-2 text-2xl font-extrabold tabular-nums tracking-tight text-ink">
-        {price}
-        <span className="ml-3 text-base font-medium tracking-normal text-ink/60">{timeline}</span>
-      </p>
-    </div>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="grid gap-0.5 sm:grid-cols-[7.5rem_1fr]">
-      <dt className="font-semibold text-ink">{label}</dt>
-      <dd>{value}</dd>
-    </div>
-  );
-}
 
 export default Index;

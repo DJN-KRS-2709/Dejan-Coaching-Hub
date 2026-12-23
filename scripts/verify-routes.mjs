@@ -47,11 +47,14 @@ async function checkRoute(page, path) {
 
   if (path === "/") {
     const body = await page.locator("body").innerText();
-    if (!body.includes("€60,000") || !body.includes("€120,000 to €160,000+")) {
-      broken.push(`${path}: missing updated Core/Enterprise pricing in body`);
+    if (!body.includes("From €60,000") || !body.includes("€1,900 per person")) {
+      broken.push(`${path}: missing modular Step 2 pricing on home`);
     }
-    if (body.includes("up to 40 people") || body.includes("up to 100 people")) {
-      broken.push(`${path}: stale people counts on home`);
+    if (/\bCore\b/.test(body) || /\bEnterprise\b/.test(body.replace(/Enterprise Payouts/g, ""))) {
+      broken.push(`${path}: tier names should not appear on home`);
+    }
+    if (body.includes("€120,000 to €160,000")) {
+      broken.push(`${path}: old tier price band still on home`);
     }
   }
 
