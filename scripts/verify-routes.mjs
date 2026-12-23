@@ -59,6 +59,13 @@ async function checkRoute(page, path) {
     if (body.includes("€120,000 to €160,000")) {
       broken.push(`${path}: old tier price band still on home`);
     }
+    const footerNav = await page.locator('footer nav[aria-label="Footer"]').innerText();
+    if (!footerNav.includes("For Companies") || !footerNav.includes("For Individuals")) {
+      broken.push(`${path}: missing For Companies / For Individuals in footer nav`);
+    }
+    if (!body.toLowerCase().includes("for teams")) {
+      broken.push(`${path}: home path widget should default to team view`);
+    }
   }
 
   for (const link of await page.locator("a[href]").evaluateAll((els) => els.map((a) => a.getAttribute("href")))) {

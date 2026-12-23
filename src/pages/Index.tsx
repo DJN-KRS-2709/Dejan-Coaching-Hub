@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 const Index = () => {
   usePageTitle("AI builders, not AI spectators", `Dejan Krstic, ${ROLE_TITLE}. ${SHORT_BIO}`);
   const [params] = useSearchParams();
-  const [mode, setMode] = useState<Mode>("person");
+  const [mode, setMode] = useState<Mode>("team");
   const [active, setActive] = useState(0);
   useEffect(() => {
     const audience = params.get("for");
