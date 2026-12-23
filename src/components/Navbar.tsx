@@ -7,15 +7,13 @@ import IntroCallLink from "@/components/IntroCallLink";
 
 export const NAV_LINKS = [
   { to: "/self-check", label: "Self-check" },
-  { to: "/course", label: "Course" },
-  { to: "/work-with-me", label: "Work with me" },
+  { to: "/individuals", label: "For Individuals" },
   { to: "/speaking", label: "Speaking" },
   { to: "/about", label: "About" },
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  // Phones: the booking pill stays hidden until the first section (the hero) has scrolled away.
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {

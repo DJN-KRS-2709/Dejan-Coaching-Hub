@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   offer: Offer;
-  // Compact cards (home page) leave out the anchor id, so /work-with-me#id stays unique.
+  // Compact cards leave out the anchor id when several cards share a page.
   compact?: boolean;
   className?: string;
 }

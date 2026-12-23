@@ -37,7 +37,7 @@ export const STAGES: Stage[] = [
       ],
       next: "Learn how AI actually works, and how product people decide what is worth building. In plain language, no code.",
       help: [
-        { label: "Prompt to Product", to: "/course" },
+        { label: "Prompt to Product", to: "/individuals" },
         { label: "Self-check", to: "/self-check" },
       ],
     },
@@ -51,7 +51,7 @@ export const STAGES: Stage[] = [
       next: "Give everyone the same language for product work and for AI, so the next conversation is about your customers instead of tools.",
       help: [
         { label: "Keynote", to: "/speaking" },
-        { label: "Team diagnostic", to: "/work-with-me#diagnostic" },
+        { label: "Executive diagnostic", to: "/#diagnostic" },
       ],
     },
   },
@@ -68,7 +68,7 @@ export const STAGES: Stage[] = [
       ],
       next: "Build your first working prototype from a real problem in your work. In an afternoon, not a quarter.",
       help: [
-        { label: "Prompt to Product", to: "/course" },
+        { label: "Prompt to Product", to: "/individuals" },
         { label: "Self-check", to: "/self-check" },
       ],
     },
@@ -81,8 +81,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Get every team to its first hands-on AI build, on its own backlog, with a clear hypothesis.",
       help: [
-        { label: "Workshop", to: "/work-with-me#workshops" },
-        { label: "Team diagnostic", to: "/work-with-me#diagnostic" },
+        { label: "Transformation program", to: "/#program" },
+        { label: "Executive diagnostic", to: "/#diagnostic" },
       ],
     },
   },
@@ -99,8 +99,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Judge what you build with the same seriousness you used to build it: test with real users, measure, decide. Then make it part of your week.",
       help: [
-        { label: "Prompt to Product", to: "/course" },
-        { label: "1:1 coaching", to: "/work-with-me#coaching" },
+        { label: "Prompt to Product", to: "/individuals" },
+        { label: "Self-check", to: "/self-check" },
       ],
     },
     team: {
@@ -112,8 +112,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Move from prototype to quality: shared context, written standards, and a way to check AI output before it reaches a customer.",
       help: [
-        { label: "Builder program", to: "/work-with-me#builder-program" },
-        { label: "Workshop", to: "/work-with-me#workshops" },
+        { label: "Transformation program", to: "/#program" },
+        { label: "Executive diagnostic", to: "/#diagnostic" },
       ],
     },
   },
@@ -130,8 +130,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Design AI-native products, not only AI-assisted work, and bring other people up the same path.",
       help: [
-        { label: "1:1 coaching", to: "/work-with-me#coaching" },
-        { label: "Advisory", to: "/work-with-me#advisory" },
+        { label: "Prompt to Product", to: "/individuals" },
+        { label: "Self-check", to: "/self-check" },
       ],
     },
     team: {
@@ -143,8 +143,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Ship AI-native products and agents in production, with evaluation, governance and clear ownership.",
       help: [
-        { label: "Builder program", to: "/work-with-me#builder-program" },
-        { label: "Advisory", to: "/work-with-me#advisory" },
+        { label: "Transformation program", to: "/#program" },
+        { label: "Executive advisory", to: "/#advisory" },
       ],
     },
   },
@@ -161,8 +161,8 @@ export const STAGES: Stage[] = [
       ],
       next: "Scale it beyond your own team, and become the person your organization learns from.",
       help: [
-        { label: "Advisory", to: "/work-with-me#advisory" },
-        { label: "1:1 coaching", to: "/work-with-me#coaching" },
+        { label: "Self-check", to: "/self-check" },
+        { label: "Prompt to Product", to: "/individuals" },
       ],
     },
     team: {
@@ -174,7 +174,7 @@ export const STAGES: Stage[] = [
       ],
       next: "Keep it alive as the tools change: own the learning inside your company instead of renting it.",
       help: [
-        { label: "Advisory", to: "/work-with-me#advisory" },
+        { label: "Executive advisory", to: "/#advisory" },
         { label: "Keynote", to: "/speaking" },
       ],
     },
@@ -186,7 +186,6 @@ export interface Question {
   a: string[];
 }
 
-// Four questions per audience. Each answer scores 1 to 5; the stage is the rounded average.
 export const QUESTIONS: Record<Mode, Question[]> = {
   person: [
     {

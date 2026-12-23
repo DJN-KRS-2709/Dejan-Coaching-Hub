@@ -8,7 +8,7 @@ import { usePageTitle } from "@/hooks/use-page-title";
 const Speaking = () => {
   usePageTitle(
     "Speaking",
-    "Keynotes on building with AI for conferences, leadership offsites and kickoffs, followed by a live demo. In English or German. From €2,500.",
+    "Keynotes on building with AI for conferences, leadership offsites and kickoffs, followed by a live demo. In English or German. From €5,000 plus travel.",
   );
   const keynote = offer("keynotes");
 
@@ -83,7 +83,7 @@ const Speaking = () => {
         <div className="max-w-3xl">
           <ClosingLine>Planning an event?</ClosingLine>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink/75">
-            Book 20 minutes. Tell me about your room and your date, and I will suggest the talk that fits.
+            Book a 30-minute conversation. Tell me about your room and your date, and I will suggest the talk that fits.
           </p>
           <div className="mt-8">
             <IntroCallLink size="lg" />

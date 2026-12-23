@@ -11,7 +11,7 @@ const NotFound = () => {
       <PageHero
         eyebrow="404"
         title="Page not found."
-        lead="This page does not exist or has moved. Start from the home page, or book a free 20-minute intro call."
+        lead="This page does not exist or has moved. Start from the home page, or book a 30-minute conversation."
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <IntroCallLink size="lg" />
