@@ -43,15 +43,14 @@ const Individuals = () => {
 
   return (
     <PageShell>
-      <PageHero
-        eyebrow="For individuals · Prompt to Product"
-        title="Ship a real AI product in 14 days"
-        lead="Bring one idea from your work. Leave with it live at a public link, checked with evals."
-      >
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">{INDIVIDUALS_METHOD_FRAMING}</p>
+      <PageHero eyebrow="For individuals · Prompt to Product" title="Ship a real AI product in 14 days">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
+          {INDIVIDUALS_METHOD_FRAMING} Bring one real problem from your work and leave with a live product at a public
+          link, checked with evals.
+        </p>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-          For people with some product management knowledge who are not confident with AI yet, and for anyone who wants
-          to become an AI product person. You bring one real problem from your work.
+          For product people who know the basics but are not yet confident building with AI, and anyone stepping into an
+          AI product role.
         </p>
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
           <IntroCallLink size="lg" />

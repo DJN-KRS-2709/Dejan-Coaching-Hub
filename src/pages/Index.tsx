@@ -6,6 +6,8 @@ import { ClientCases, REAL_TESTIMONIALS, Testimonials, WorkedWith } from "@/comp
 import StagePath from "@/components/StagePath";
 import { Eyebrow, PageShell, Section, SectionHead, TEXT_LINK } from "@/components/site";
 import {
+  BESPOKE_WORKSHOPS_LINE,
+  BUILDER_COHORT_LINE,
   EXECUTIVE_ADVISORY,
   PRICE_ANCHOR,
   PROGRAM_TIERS,
@@ -137,6 +139,7 @@ const Index = () => {
             </article>
           ))}
         </div>
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-ink/65">{BUILDER_COHORT_LINE}</p>
       </Section>
 
       <Section id="path">
@@ -170,6 +173,7 @@ const Index = () => {
             <Link to="/speaking" className={cn(TEXT_LINK, "mt-4 text-sm")}>
               Speaking <ArrowRight className="h-4 w-4" />
             </Link>
+            <p className="mt-8 text-base text-ink/70">{BESPOKE_WORKSHOPS_LINE}</p>
           </div>
         </div>
       </Section>

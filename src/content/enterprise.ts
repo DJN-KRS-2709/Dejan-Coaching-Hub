@@ -20,27 +20,33 @@ export const STEP1 = {
   ],
 };
 
+export const BUILDER_COHORT_LINE =
+  "Builder cohorts (standalone or in program): €1,900 per person, minimum 10 (€19,000), maximum 25 (€47,500).";
+
+export const BESPOKE_WORKSHOPS_LINE =
+  "Bespoke executive workshops: €7,000 half day, €10,000 full day, plus travel.";
+
 export const PROGRAM_TIERS = [
   {
     id: "program-core",
     name: "Core",
     price: "€60,000",
     timeline: "3 to 4 months",
-    scope: "1 product org, up to 40 people",
-    cohorts: "2 builder cohorts of 20",
-    rhythm: "Kickoff and month-end exec reviews",
+    scope: "1 product org",
+    cohorts: "1 builder cohort (up to 25 people)",
+    rhythm: "Executive alignment, kickoff and month-end exec reviews",
     advisory: "CPO advisory, 2 hrs/month",
     output: "Target output: production-ready AI workflows or evaluated pilots",
   },
   {
     id: "program-enterprise",
     name: "Enterprise",
-    price: "€100,000 to €120,000",
+    price: "€120,000 to €160,000+",
     timeline: "5 to 6 months",
-    scope: "Up to 3 business units, up to 100 people",
-    cohorts: "4 to 5 builder cohorts of 20",
-    rhythm: "Monthly exec sessions and board update",
-    advisory: "CPO advisory, 4 hrs/month, plus async access",
+    scope: "Up to 3 business units",
+    cohorts: "2 to 3 builder cohorts (up to 75 people)",
+    rhythm: "Cross-BU governance, monthly exec sessions, board reporting",
+    advisory: "Executive and CPO advisory, 4 hrs/month, plus async access",
     output: "Target output: production-ready AI workflows or evaluated pilots",
     featured: true,
   },

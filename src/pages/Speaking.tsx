@@ -1,6 +1,7 @@
 import IntroCallLink from "@/components/IntroCallLink";
 import OfferCard from "@/components/OfferCard";
 import { ClosingLine, Eyebrow, PageShell, Section, SectionHead } from "@/components/site";
+import { BESPOKE_WORKSHOPS_LINE } from "@/content/enterprise";
 import { offer } from "@/content/offers";
 import { TALKS } from "@/content/proof";
 import { usePageTitle } from "@/hooks/use-page-title";
@@ -73,9 +74,12 @@ const Speaking = () => {
       </Section>
 
       <Section>
-        {/* The talks list and the photo caption already cover Prague, so no case card here. */}
-        <div className="max-w-2xl">
+        <div className="grid max-w-2xl gap-8">
           <OfferCard offer={keynote} />
+          <div className="border-t border-ink/10 pt-6">
+            <h3 className="text-lg font-semibold tracking-tight text-ink">Bespoke executive workshops</h3>
+            <p className="mt-2 text-base text-ink/70">{BESPOKE_WORKSHOPS_LINE}</p>
+          </div>
         </div>
       </Section>
 

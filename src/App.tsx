@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
-import Course from "./pages/Course";
 import Individuals from "./pages/Individuals";
 import SelfCheckPage from "./pages/SelfCheckPage";
 import Speaking from "./pages/Speaking";
@@ -33,7 +32,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/self-check" element={<SelfCheckPage />} />
             <Route path="/individuals" element={<Individuals />} />
-            <Route path="/course" element={<Course />} />
+            <Route path="/course" element={<Navigate to="/individuals" replace />} />
             <Route path="/work-with-me" element={<WorkWithMeRedirect />} />
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/about" element={<About />} />

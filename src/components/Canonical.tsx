@@ -6,7 +6,6 @@ export const PUBLIC_PATHS = [
   "/",
   "/self-check",
   "/individuals",
-  "/course",
   "/speaking",
   "/about",
   "/impressum",
