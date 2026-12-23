@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import IntroCallLink from "@/components/IntroCallLink";
 import { ClosingLine, Eyebrow, PageHero, PageShell, Section, SectionHead, StageBadge, TEXT_LINK } from "@/components/site";
+import { INDIVIDUALS_METHOD_FRAMING } from "@/content/enterprise";
 import { COURSE_PRICE, COURSE_PRICE_LINE, COURSE_PRICE_NOTE } from "@/content/offers";
 import { COURSE_SESSIONS } from "@/content/proof";
 import { usePageTitle } from "@/hooks/use-page-title";
+import { ROLE_TITLE } from "@/lib/links";
 
 const FACTS = [
   ["For", "Entry level. You know some product management but are not confident with AI yet, or you want to become an AI product person."],
@@ -15,7 +17,7 @@ const FACTS = [
   ["Language", "English first, a German cohort to follow"],
   ["You need", "A laptop and one real problem from your work. No coding experience."],
   ["Not covered", "AI agents."],
-  ["Price", COURSE_PRICE_LINE],
+  ["Admission", COURSE_PRICE_LINE],
 ];
 
 const PARTS = [
@@ -33,22 +35,22 @@ const PARTS = [
   },
 ];
 
-const Course = () => {
+const Individuals = () => {
   usePageTitle(
     "Prompt to Product",
-    "Ship a real AI product in 14 days. A 2-week live cohort for up to 20 people: 4 sessions of 2 hours, 8 live hours. AI product management basics, vibe coding to a working, deployed product, and light evals. €700 early bird until 14 days before the start, €795 after that.",
+    `Public cohort for product leaders. ${INDIVIDUALS_METHOD_FRAMING} ${ROLE_TITLE} Dejan Krstic. ${COURSE_PRICE_LINE}`,
   );
 
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Prompt to Product · 2-week live cohort · 8 live hours"
-        title="Ship a real AI product in 14 days"
-        lead="Bring one idea from your work. Leave with it live at a public link, checked with evals."
-      >
+      <PageHero eyebrow="For individuals · Prompt to Product" title="Ship a real AI product in 14 days">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
+          {INDIVIDUALS_METHOD_FRAMING} Bring one real problem from your work and leave with a live product at a public
+          link, checked with evals.
+        </p>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/70 md:text-lg">
-          For people with some product management knowledge who are not confident with AI yet, and for anyone who
-          wants to become an AI product person. You bring one real problem from your work.
+          For product people who know the basics but are not yet confident building with AI, and anyone stepping into an
+          AI product role.
         </p>
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
           <IntroCallLink size="lg" />
@@ -115,18 +117,15 @@ const Course = () => {
         </ol>
       </Section>
 
-      {/* Close: one action, the free intro call */}
       <Section id="join" className="scroll-mt-4">
         <div className="max-w-xl">
           <ClosingLine>Want a seat?</ClosingLine>
-          <div className="mt-8 rounded-3xl border border-ink bg-white p-6 md:p-8">
-            <Eyebrow>Price</Eyebrow>
-            <p className="mt-3 flex flex-wrap items-baseline gap-x-3 tabular-nums tracking-tight">
-              <span className="text-4xl font-extrabold">{COURSE_PRICE}</span>
-              <span className="text-base font-medium text-ink/70">{COURSE_PRICE_NOTE}</span>
-            </p>
+          <div className="mt-8 rounded-3xl border border-ink/10 bg-white p-6 md:p-8">
+            <Eyebrow>Cohort admission</Eyebrow>
+            <p className="mt-3 text-4xl font-extrabold tabular-nums tracking-tight">{COURSE_PRICE}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink/70">{COURSE_PRICE_NOTE}</p>
             <p className="mt-3 text-base leading-relaxed text-ink/70">
-              Book a free 20-minute intro call. We check the course fits your work, and I tell you the next dates.
+              Book a 30-minute conversation. We check the cohort fits your work, and I tell you the next dates.
             </p>
             <IntroCallLink size="lg" className="mt-5" />
           </div>
@@ -136,4 +135,4 @@ const Course = () => {
   );
 };
 
-export default Course;
+export default Individuals;

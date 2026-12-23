@@ -5,17 +5,16 @@ import { Wordmark } from "@/components/Brand";
 import { FOCUS_RING } from "@/lib/focus";
 import IntroCallLink from "@/components/IntroCallLink";
 
-export const NAV_LINKS = [
+export const NAV_LINKS: { to: string; label: string; end?: boolean }[] = [
+  { to: "/", label: "For Companies", end: true },
+  { to: "/individuals", label: "For Individuals" },
   { to: "/self-check", label: "Self-check" },
-  { to: "/course", label: "Course" },
-  { to: "/work-with-me", label: "Work with me" },
   { to: "/speaking", label: "Speaking" },
   { to: "/about", label: "About" },
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  // Phones: the booking pill stays hidden until the first section (the hero) has scrolled away.
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -51,6 +50,7 @@ const Navbar = () => {
             <NavLink
               key={link.to}
               to={link.to}
+              end={link.end}
               className={({ isActive }) =>
                 `inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   isActive ? "text-ink" : "text-ink/60 hover:text-ink"
@@ -84,20 +84,11 @@ const Navbar = () => {
       {open && (
         <div id="mobile-menu" className="border-b border-ink/10 bg-canvas px-4 pb-5 pt-2 lg:hidden">
           <nav aria-label="Main" className="flex flex-col gap-1">
-            <NavLink
-              to="/"
-              end
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `flex min-h-[44px] items-center rounded-full px-4 py-2.5 text-base font-medium ${isActive ? "bg-ink text-white" : "text-ink/70 hover:bg-ink/5"}`
-              }
-            >
-              Home
-            </NavLink>
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.end}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `flex min-h-[44px] items-center rounded-full px-4 py-2.5 text-base font-medium ${isActive ? "bg-ink text-white" : "text-ink/70 hover:bg-ink/5"}`

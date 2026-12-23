@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   offer: Offer;
-  // Compact cards (home page) leave out the anchor id, so /work-with-me#id stays unique.
+  // Compact cards leave out the anchor id when several cards share a page.
   compact?: boolean;
   className?: string;
 }
 
 // Cards never carry a button. Their only action is a quiet text link to the free intro call.
-// Each card has its own label. The course card goes to /course, the others to the free intro call.
+// Each card has its own label. The course card goes to /individuals, the others to the intro call.
 const OfferCard = ({ offer, compact = false, className }: Props) => {
   const linkClass = cn(TEXT_LINK, "justify-self-start text-base");
   const action = offer.action.to ? (

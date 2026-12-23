@@ -5,10 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
-import Course from "./pages/Course";
+import Individuals from "./pages/Individuals";
 import SelfCheckPage from "./pages/SelfCheckPage";
 import Speaking from "./pages/Speaking";
-import WorkWithMe from "./pages/WorkWithMe";
+import WorkWithMeRedirect from "./components/WorkWithMeRedirect";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
 import NotFound from "./pages/NotFound";
@@ -31,13 +31,13 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/self-check" element={<SelfCheckPage />} />
-            <Route path="/course" element={<Course />} />
-            <Route path="/work-with-me" element={<WorkWithMe />} />
+            <Route path="/individuals" element={<Individuals />} />
+            <Route path="/course" element={<Navigate to="/individuals" replace />} />
+            <Route path="/work-with-me" element={<WorkWithMeRedirect />} />
             <Route path="/speaking" element={<Speaking />} />
             <Route path="/about" element={<About />} />
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
-            {/* Old addresses that may still be shared or indexed. */}
             <Route path="/booking" element={<Navigate to="/work-with-me" replace />} />
             <Route path="/achievements" element={<Navigate to="/about" replace />} />
             <Route path="/frameworks" element={<Navigate to="/#path" replace />} />

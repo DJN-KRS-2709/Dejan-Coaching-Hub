@@ -3,10 +3,10 @@ import { CaseCard, WorkedWith } from "@/components/Proof";
 import { ClosingLine, Eyebrow, PageShell, Section, SectionHead } from "@/components/site";
 import { BACKGROUND_CASES, GOVTECH_CASE } from "@/content/proof";
 import { usePageTitle } from "@/hooks/use-page-title";
-import { SHORT_BIO, YEARS } from "@/lib/links";
+import { ROLE_TITLE, SHORT_BIO, YEARS } from "@/lib/links";
 
 const CAREER = [
-  { org: "Dejan Krstic", role: "AI product leadership coach", now: true },
+  { org: "Dejan Krstic", role: ROLE_TITLE, now: true },
   { org: "Product School", role: "Ex-CPO, 2026. Instructor and speaker before that." },
   { org: "Spotify", role: "Group Product Manager, Creator and Enterprise Payouts, until 2026" },
   { org: "SoundCloud", role: "Lead Product Manager, Insights and Royalties" },
@@ -23,7 +23,7 @@ const BMG = {
 const About = () => {
   usePageTitle(
     "About",
-    `Dejan Krstic, AI product leadership coach. ${SHORT_BIO}`,
+    `Dejan Krstic, ${ROLE_TITLE}. ${SHORT_BIO}`,
   );
 
   return (

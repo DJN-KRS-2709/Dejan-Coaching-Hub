@@ -30,7 +30,6 @@ const Footer = () => {
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 sm:flex sm:flex-col sm:gap-0">
-            <Link to="/" className={FOOTER_LINK}>Home</Link>
             {NAV_LINKS.map((link) => (
               <Link key={link.to} to={link.to} className={FOOTER_LINK}>
                 {link.label}

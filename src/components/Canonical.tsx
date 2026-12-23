@@ -1,10 +1,16 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-// One canonical URL per public page, on the live domain. Unknown paths (the 404 page) get none.
-// Keep this list in sync with public/sitemap.xml.
 export const SITE_URL = "https://www.dejan-krstic.com";
-export const PUBLIC_PATHS = ["/", "/self-check", "/course", "/work-with-me", "/speaking", "/about", "/impressum", "/datenschutz"];
+export const PUBLIC_PATHS = [
+  "/",
+  "/self-check",
+  "/individuals",
+  "/speaking",
+  "/about",
+  "/impressum",
+  "/datenschutz",
+];
 
 const Canonical = () => {
   const { pathname } = useLocation();

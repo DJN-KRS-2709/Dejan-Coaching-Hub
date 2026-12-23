@@ -4,5 +4,6 @@
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [{ "source": "/course", "destination": "/individuals", "permanent": true }],
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/" }]
 }

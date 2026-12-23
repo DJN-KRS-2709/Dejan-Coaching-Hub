@@ -9,7 +9,7 @@ type Props = VariantProps<typeof buttonVariants> & {
   onClick?: () => void;
 };
 
-// The one booking button on the site: a free 20-minute intro call on Setmore.
+// The one booking button on the site: a 30-minute conversation on Setmore.
 // Hierarchy: filled blue (brand) only in a page's hero and closing band, navOutline only in the nav.
 const IntroCallLink = ({ variant = "brand", size, className, label = INTRO_CALL_LABEL, onClick }: Props) => (
   <a

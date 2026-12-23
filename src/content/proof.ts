@@ -81,12 +81,6 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Role, company",
     placeholder: true,
   },
-  {
-    quote: "A real quote from a 1:1 coaching client goes here.",
-    name: "Name",
-    role: "Role, company",
-    placeholder: true,
-  },
 ];
 
 export const PRINCIPLES = [
