@@ -47,8 +47,11 @@ async function checkRoute(page, path) {
 
   if (path === "/") {
     const body = await page.locator("body").innerText();
-    if (!body.includes("From €60,000") || !body.includes("€1,900 per person")) {
-      broken.push(`${path}: missing modular Step 2 pricing on home`);
+    if (!body.includes("AI-Native Diagnostic") || !body.includes("From €60,000") || !body.includes("€1,900 per person")) {
+      broken.push(`${path}: missing Step 1/Step 2 pricing on home`);
+    }
+    if (body.includes("Executive Diagnostic") || body.includes("Executive AI-native diagnostic")) {
+      broken.push(`${path}: stale Executive Diagnostic wording on home`);
     }
     if (/\bCore\b/.test(body) || /\bEnterprise\b/.test(body.replace(/Enterprise Payouts/g, ""))) {
       broken.push(`${path}: tier names should not appear on home`);

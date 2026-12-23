@@ -51,7 +51,7 @@ export const STAGES: Stage[] = [
       next: "Give everyone the same language for product work and for AI, so the next conversation is about your customers instead of tools.",
       help: [
         { label: "Keynote", to: "/speaking" },
-        { label: "Executive diagnostic", to: "/#diagnostic" },
+        { label: "AI-Native Diagnostic", to: "/#diagnostic" },
       ],
     },
   },
@@ -82,7 +82,7 @@ export const STAGES: Stage[] = [
       next: "Get every team to its first hands-on AI build, on its own backlog, with a clear hypothesis.",
       help: [
         { label: "Transformation program", to: "/#program" },
-        { label: "Executive diagnostic", to: "/#diagnostic" },
+        { label: "AI-Native Diagnostic", to: "/#diagnostic" },
       ],
     },
   },
@@ -113,7 +113,7 @@ export const STAGES: Stage[] = [
       next: "Move from prototype to quality: shared context, written standards, and a way to check AI output before it reaches a customer.",
       help: [
         { label: "Transformation program", to: "/#program" },
-        { label: "Executive diagnostic", to: "/#diagnostic" },
+        { label: "AI-Native Diagnostic", to: "/#diagnostic" },
       ],
     },
   },

@@ -1,12 +1,14 @@
 // Enterprise two-step offer copy for the home page. Packages, not hourly sessions.
 
 export const PRICE_ANCHOR =
-  "Executive Diagnostic: €9,000 (100% credited) · Transformation Programs from €60,000";
+  "AI-Native Diagnostic: €9,000 (100% credited) · Transformation Programs from €60,000";
 
 export const STEP1 = {
   id: "diagnostic",
   step: "Step 1",
-  title: "Executive AI-native diagnostic",
+  title: "AI-Native Diagnostic",
+  lead:
+    "Leadership commissions this to establish a clear baseline of where the product organization and teams stand today: how work flows, where AI shows up in delivery, and what to do in the next 90 days. It is a read on the org, not an assessment of executives as individuals.",
   price: "€9,000 flat",
   credit: "100% credited toward Step 2 if signed within 60 days.",
   timeline: "2 to 3 weeks",

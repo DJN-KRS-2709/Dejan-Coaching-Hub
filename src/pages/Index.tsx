@@ -93,9 +93,7 @@ const Index = () => {
             <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-ink md:text-[2.5rem]">
               {STEP1.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/70 md:text-lg">
-              A clear read on where your leaders and teams actually are, and what to do in the next 90 days.
-            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink/70 md:text-lg">{STEP1.lead}</p>
             <p className="mt-6 text-2xl font-extrabold tabular-nums tracking-tight text-ink md:text-3xl">
               {STEP1.price}
               <span className="ml-3 text-base font-medium tracking-normal text-ink/60">{STEP1.timeline}</span>
