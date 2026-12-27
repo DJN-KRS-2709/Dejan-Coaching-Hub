@@ -14,11 +14,14 @@ import {
 } from "@/content/enterprise";
 import type { Mode } from "@/content/stages";
 import { usePageTitle } from "@/hooks/use-page-title";
-import { ROLE_TITLE, SHORT_BIO } from "@/lib/links";
+import { ROLE_TITLE } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
+const HERO_HEADLINE = "From AI experiments to AI-native product teams.";
+const PAGE_DESCRIPTION = `Dejan Krstic, ${ROLE_TITLE}. I help product organizations move from scattered pilots to workflows and products their teams can run in production. Ex-CPO at Product School · Spotify · SoundCloud.`;
+
 const Index = () => {
-  usePageTitle("AI builders, not AI spectators", `Dejan Krstic, ${ROLE_TITLE}. ${SHORT_BIO}`);
+  usePageTitle(HERO_HEADLINE.replace(/\.$/, ""), PAGE_DESCRIPTION);
   const [params] = useSearchParams();
   const [mode, setMode] = useState<Mode>("team");
   const [active, setActive] = useState(0);
@@ -49,14 +52,13 @@ const Index = () => {
                   <span className="inline-block">· Spotify · SoundCloud</span>
                 </p>
               </div>
-              <h1 className="mt-5 font-display text-[clamp(min(3.1rem,12.7vw),11vw,8.4rem)] text-ink lg:text-[clamp(4rem,6.8vw,7rem)]">
-                AI builders,
-                <br />
-                not AI <span className="text-brand">spectators.</span>
+              <h1 className="mt-5 max-w-[18ch] text-balance font-display text-[clamp(min(2.45rem,10.5vw),9vw,8.4rem)] text-ink sm:max-w-none lg:max-w-[16ch] lg:text-[clamp(3.25rem,5.5vw,6.5rem)]">
+                From AI experiments to{" "}
+                <span className="text-brand">AI-native</span> product teams.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75 md:text-xl">
-                I help product organizations move from scattered AI experiments to workflows and products their teams
-                can run in production. Start with a diagnostic, then a transformation program built on your real work.
+                I help product organizations move from scattered pilots to workflows and products their teams can run
+                in production. Start with a diagnostic, then a transformation program built on your real work.
               </p>
               <p className="mt-5 max-w-2xl text-sm font-medium tabular-nums leading-relaxed text-ink/70 md:text-base">
                 {PRICE_ANCHOR}
