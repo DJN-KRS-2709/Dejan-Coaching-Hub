@@ -5,7 +5,7 @@ import { LEGAL } from "@/lib/legal";
 // 30-minute conversation on Setmore. Every booking button and card uses INTRO_CALL_URL.
 // Dejan can swap in the dedicated 30-min Setmore service URL here when ready.
 export const INTRO_CALL_URL =
-  "https://aiproductleadershipadvisor.setmore.com/book?step=time-slot&products=4965e290-ec3f-4f51-8eff-e15bc3135230&type=service&staff=42767271-508f-4a32-a2b8-706ac0ece105&staffSelected=true";
+  "https://aiproductleadershipadvisor.setmore.com";
 export const INTRO_CALL_LABEL = "Book a 30-minute conversation";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/dejan-krstic-b4a7a98a/";
